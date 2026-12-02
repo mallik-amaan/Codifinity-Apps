@@ -72,6 +72,8 @@ img.icon{display:block;object-fit:cover;background:none}
 .prose li{margin-top:8px}
 .prose a{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
 .prose strong{font-weight:700}
+.prose .tbd{background:#FFF3D6;border-bottom:2px solid var(--amber);padding:0 4px;border-radius:3px;font-weight:600}
+.draft-note{background:#FFF3D6;border-left:4px solid var(--amber);padding:14px 18px;border-radius:0 8px 8px 0;color:var(--ink);margin-bottom:8px;font-size:.95rem}
 .prose .lede{font-size:1.2rem;color:var(--muted);margin-top:0;max-width:32em}
 .prose h2 + .lede{margin-top:14px}
 .callout{margin-top:28px;padding:18px 20px;border-left:3px solid var(--amber);background:var(--white);font-size:.97rem;color:var(--muted)}
