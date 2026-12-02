@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Codifinity Apps | Daily utility apps that make life easier</title>
+<meta name="description" content="Codifinity Apps builds simple Android utility apps for everyday life. See our apps and what we stand for.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300'><rect width='300' height='300' rx='56' fill='%23F2F5F8'/><g transform='translate%28150 150%29 scale%281.2%29 translate%28-150 -100%29' fill='none' stroke-linecap='round' stroke-linejoin='round'><path d='M50 100 C50 50%2C100 50%2C150 100 C200 150%2C250 150%2C250 100 C250 50%2C200 50%2C150 100 C100 150%2C50 150%2C50 100Z' stroke='%2312202F' stroke-width='20'/><path d='M165 85 L135 115' stroke='%23FFB020' stroke-width='20'/></g></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F2F5F8; --ink:#12202F; --muted:#51627A; --blue:#2A4BD7; --amber:#FFB020; --line:#D5DDE7; --white:#fff;
+  --display:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;
+  --body:'DM Sans','Segoe UI',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+
+header{padding:22px 0}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.brand{font-family:var(--display);font-weight:800;font-size:1.2rem;text-decoration:none;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
+.mark{flex:none}
+nav{display:flex;gap:26px}
+nav a{text-decoration:none;color:var(--muted);font-weight:500;font-size:.97rem}
+nav a:hover{color:var(--ink)}
+
+.hero{padding:56px 0 88px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(2.5rem,6vw,4.3rem);line-height:1.04;letter-spacing:-.03em}
+.hero p{margin-top:22px;max-width:30em;font-size:1.15rem;color:var(--muted)}
+.btns{margin-top:32px;display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-block;padding:13px 24px;border-radius:999px;font-weight:700;text-decoration:none;font-size:.98rem}
+.btn.main{background:var(--ink);color:var(--white)}
+.btn.main:hover{background:var(--blue)}
+.btn.alt{border:2px solid var(--ink)}
+.btn.alt:hover{background:var(--ink);color:var(--white)}
+.loop{width:100%;height:auto}
+.loop path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.loop .base{stroke:var(--ink);stroke-width:12}
+.loop .spark{stroke:var(--amber);stroke-width:12;stroke-dasharray:9 91;animation:run 7s linear infinite}
+@keyframes run{from{stroke-dashoffset:0}to{stroke-dashoffset:-100}}
+
+section{padding:76px 0;border-top:1px solid var(--line)}
+h2{font-family:var(--display);font-weight:700;font-size:clamp(1.8rem,4vw,2.5rem);letter-spacing:-.02em;line-height:1.15}
+.lead{margin-top:12px;color:var(--muted);max-width:34em}
+
+.apps{margin-top:40px;list-style:none}
+.app{display:grid;grid-template-columns:72px 1fr auto;gap:22px;align-items:center;padding:26px 0;border-top:1px solid var(--line)}
+.app:last-child{border-bottom:1px solid var(--line)}
+.icon{width:72px;height:72px;border-radius:18px;display:grid;place-items:center;color:var(--white);font-family:var(--display);font-weight:800;font-size:1.25rem}
+img.icon{display:block;object-fit:cover;background:none}
+.app h3{font-family:var(--display);font-size:1.3rem;font-weight:700;letter-spacing:-.01em}
+.app p{color:var(--muted);margin-top:4px;max-width:36em;font-size:1rem}
+.tag{font-weight:700;font-size:.9rem;padding:7px 14px;border-radius:999px;white-space:nowrap}
+.tag.soon{background:var(--amber);color:var(--ink)}
+.tag.next{border:2px dashed var(--muted);color:var(--muted)}
+
+.group{font-family:var(--display);font-size:1.1rem;font-weight:700;margin-top:44px;color:var(--blue)}
+.group + .apps{margin-top:14px}
+.values{margin-top:40px;display:grid;grid-template-columns:repeat(2,1fr);gap:0 56px}
+.values div{padding:24px 0;border-top:1px solid var(--line)}
+.values h3{font-family:var(--display);font-size:1.2rem;font-weight:700;margin-bottom:6px}
+.values p{color:var(--muted);font-size:1rem;max-width:28em}
+
+.contact{background:var(--ink);color:var(--white);border-top:none}
+.contact .lead{color:#B8C4D4}
+.contact .btn.main{background:var(--amber);color:var(--ink);margin-top:28px}
+.contact .btn.main:hover{background:var(--white)}
+
+.posts{margin-top:40px;display:grid;grid-template-columns:repeat(3,1fr);gap:0 36px}
+.post{display:flex;flex-direction:column;text-decoration:none;border-top:1px solid var(--line);padding-top:20px}
+.post .meta{display:block;font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
+.post h3{font-family:var(--display);font-size:1.15rem;font-weight:700;line-height:1.3;margin-top:10px;letter-spacing:-.01em}
+.post p{color:var(--muted);font-size:.97rem;margin-top:8px}
+.post .more{display:inline-block;margin-top:auto;padding-top:14px;font-weight:700;font-size:.92rem}
+.post:hover h3,.post:hover .more{color:var(--blue)}
+.section-btn{margin-top:34px}
+.tag.policy{border:2px solid var(--ink);text-decoration:none}
+.tag.policy:hover{background:var(--ink);color:var(--white)}
+
+footer{padding:28px 0;color:var(--muted);font-size:.92rem}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 24px}
+.footer-links{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}
+.footer-links a{color:var(--ink);font-weight:700;text-decoration:none}
+.footer-links a:hover{color:var(--blue)}
+
+@media(max-width:760px){
+  header .wrap{flex-wrap:wrap;row-gap:14px}
+  nav{gap:10px 12px;flex-wrap:wrap;width:100%}
+  nav a{font-size:.9rem}
+  .hero{padding:24px 0 56px}
+  .hero .wrap{grid-template-columns:1fr}
+  .loop{max-width:320px}
+  .app{grid-template-columns:56px 1fr;gap:16px}
+  .icon{width:56px;height:56px;border-radius:14px;font-size:1rem}
+  .tag{grid-column:2;justify-self:start}
+  .values{grid-template-columns:1fr}
+  .posts{grid-template-columns:1fr;gap:28px}
+}
+@media(max-width:380px){
+  nav{gap:10px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .loop .spark{animation:none}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top"><svg class="mark" viewBox="38 48 224 104" width="50" height="23" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M50 100 C50 50,100 50,150 100 C200 150,250 150,250 100 C250 50,200 50,150 100 C100 150,50 150,50 100Z" stroke="#12202F" stroke-width="16"/><path d="M165 85 L135 115" stroke="#FFB020" stroke-width="16"/></svg><span>Codifinity Apps</span></a>
+    <nav aria-label="Main">
+      <a href="#apps">Our apps</a>
+      <a href="#values">Our values</a>
+      <a href="blog/index.html">Blog</a>
+      <a href="privacy-policy/index.html">Privacy</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Apps made to make your life easier.</h1>
+        <p>Codifinity Apps is an independent Android studio. We build simple, dependable utility apps for the things you do every day, from catching a missed call to keeping track of your money.</p>
+        <div class="btns">
+          <a class="btn main" href="#apps">Explore our apps</a>
+          <a class="btn alt" href="#contact">Get in touch</a>
+        </div>
+      </div>
+      <svg class="loop" viewBox="0 0 300 200" role="img" aria-label="An infinity loop with a light travelling along it">
+        <path class="base" d="M50 100 C50 50,100 50,150 100 C200 150,250 150,250 100 C250 50,200 50,150 100 C100 150,50 150,50 100Z"/>
+        <path class="spark" pathLength="100" d="M50 100 C50 50,100 50,150 100 C200 150,250 150,250 100 C250 50,200 50,150 100 C100 150,50 150,50 100Z"/>
+      </svg>
+    </div>
+  </div>
+
+  <section id="apps">
+    <div class="wrap">
+      <h2>Our apps</h2>
+      <p class="lead">Each app solves one everyday problem and does it properly. Here is what we are releasing and building.</p>
+
+      <h3 class="group">Launching soon on Google Play</h3>
+      <ul class="apps">
+        <li class="app">
+          <img class="icon" src="assets/budget-tracker-icon.png" alt="" width="72" height="72">
+          <div>
+            <h3>Budget Tracker</h3>
+            <p>Take control of your money in one place. Set budgets by type, see your spending in graphs, record money you have lent, and keep track of your subscriptions.</p>
+          </div>
+          <span class="tag soon">Coming soon</span>
+        </li>
+      </ul>
+
+      <h3 class="group">In development</h3>
+      <ul class="apps">
+        <li class="app">
+          <div class="icon" style="background:var(--blue)" aria-hidden="true">FB</div>
+          <div>
+            <h3>Flash Blink: Call &amp; SMS Alert</h3>
+            <p>Never miss a call or message. Your phone's flashlight blinks the moment one arrives, even when you can't hear it.</p>
+          </div>
+          <span class="tag next">In development</span>
+        </li>
+        <li class="app">
+          <div class="icon" style="background:#0F7B6C" aria-hidden="true">GPA</div>
+          <div>
+            <h3>NUST GPA Calculator</h3>
+            <p>Work out your semester and cumulative GPA in seconds, using the current NUST grading scale. Made for NUST students.</p>
+          </div>
+          <span class="tag next">In development</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="values">
+    <div class="wrap">
+      <h2>What we stand for</h2>
+      <p class="lead">We build daily utility apps. These four ideas guide every one of them.</p>
+      <div class="values">
+        <div>
+          <h3>Made to make life easier</h3>
+          <p>Every app starts with a real everyday problem. If it doesn't save you time or effort, we don't build it.</p>
+        </div>
+        <div>
+          <h3>Useful every day</h3>
+          <p>We make tools you reach for again and again. They open fast, are simple to understand, and get out of your way.</p>
+        </div>
+        <div>
+          <h3>Complete, not stripped down</h3>
+          <p>Each app does its job fully. We don't ship half-finished features or padding to make an app look bigger.</p>
+        </div>
+        <div>
+          <h3>Fair to our users</h3>
+          <p>Ads help us keep our apps free, but they should never get in the way of what you came to do.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="blog">
+    <div class="wrap">
+      <h2>From the blog</h2>
+      <p class="lead">Notes on how we design, build, and maintain our Android apps. Short reads, no fluff.</p>
+      <div class="posts">
+        <a class="post" href="blog/why-we-built-budget-tracker/index.html">
+          <span class="meta">Product</span>
+          <h3>Why we built Budget Tracker</h3>
+          <p>The everyday money problem we kept hearing about, and the three ideas that shaped the app.</p>
+          <span class="more">Read post &rarr;</span>
+        </a>
+        <a class="post" href="blog/flash-blink-attention-without-sound/index.html">
+          <span class="meta">Design</span>
+          <h3>Getting attention without a sound</h3>
+          <p>How Flash Blink turns an incoming call into something you can see, even on silent.</p>
+          <span class="more">Read post &rarr;</span>
+        </a>
+        <a class="post" href="blog/nust-gpa-scale-explained/index.html">
+          <span class="meta">Guides</span>
+          <h3>The NUST GPA scale, explained simply</h3>
+          <p>Credit hours, grade points, and the one calculation students get wrong most often.</p>
+          <span class="more">Read post &rarr;</span>
+        </a>
+      </div>
+      <a class="btn alt section-btn" href="blog/index.html">Browse all posts</a>
+    </div>
+  </section>
+
+  <section id="privacy">
+    <div class="wrap">
+      <h2>Privacy policies</h2>
+      <p class="lead">Every app we publish has its own privacy policy, hosted at a stable link you can open from Google Play or inside the app.</p>
+      <ul class="apps">
+        <li class="app">
+          <img class="icon" src="assets/budget-tracker-icon.png" alt="" width="72" height="72">
+          <div>
+            <h3>Budget Tracker</h3>
+            <p>How your budgets, transactions, lent money, and subscriptions are handled.</p>
+          </div>
+          <a class="tag policy" href="budget-tracker/privacy-policy/index.html">Privacy policy</a>
+        </li>
+        <li class="app">
+          <div class="icon" style="background:var(--blue)" aria-hidden="true">FB</div>
+          <div>
+            <h3>Flash Blink: Call &amp; SMS Alert</h3>
+            <p>How call and message alerts work, and what stays on your device.</p>
+          </div>
+          <a class="tag policy" href="flash-blink/privacy-policy/index.html">Privacy policy</a>
+        </li>
+        <li class="app">
+          <div class="icon" style="background:#0F7B6C" aria-hidden="true">GPA</div>
+          <div>
+            <h3>NUST GPA Calculator</h3>
+            <p>How your courses and grades are stored when you calculate a GPA.</p>
+          </div>
+          <a class="tag policy" href="nust-gpa-calculator/privacy-policy/index.html">Privacy policy</a>
+        </li>
+      </ul>
+      <a class="btn alt section-btn" href="privacy-policy/index.html">View all privacy policies</a>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <h2>Questions, feedback, or an idea for an app?</h2>
+      <p class="lead">Tell us what is working, what isn't, or what problem you wish an app would solve. We read every message.</p>
+      <!-- Replace with your real email address -->
+      <a class="btn main" href="mailto:codifinityapps@gmail.com">Email us</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 Codifinity Apps</span>
+    <span class="footer-links">Daily utility apps for Android. <a href="blog/index.html">Blog</a> <a href="privacy-policy/index.html">Privacy</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

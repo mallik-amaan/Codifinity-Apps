@@ -1,0 +1,18 @@
+# Cloudflare Wrangler
+.wrangler/
+.dev.vars*
+.dev.vars
+
+# Dependencies
+node_modules/
+
+# Environment files
+.env
+.env.*
+
+# Build output
+dist/
+
+# Logs and OS files
+*.log
+.DS_Store
