@@ -112,6 +112,6 @@ The Budget Tracker policy is the final text supplied for the app. The Flash Blin
 - Payments or subscriptions.
 - Access to contacts, photos, health data, or location.
 
-Budget Tracker currently uses Firebase Analytics, Crashlytics, Remote Config, Cloud Messaging, optional encrypted Google Drive backup, and Google Play Billing, with no ads. Keep its policy in sync if that setup changes.
+Budget Tracker currently uses Firebase Analytics, Crashlytics, Remote Config, and Cloud Messaging, with no ads, no cloud backup, and no paid plans. Backups are exported encrypted files that the user stores themselves. Keep its policy in sync if that setup changes.
 
 Also make sure the policy matches the Data safety answers in the Google Play Console. This is not legal advice, so have the final text reviewed if you are unsure.
