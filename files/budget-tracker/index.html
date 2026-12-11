@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Budget Tracker — Offline Expense Tracker & Lend Book</title>
+<meta name="description" content="Track spending, budgets, subscriptions and money you lend — privately, offline, with no account and no ads. Budget Tracker for Android, by Codifinity Apps.">
+<link rel="canonical" href="https://web.codifinityapps.workers.dev/budget-tracker/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Codifinity Apps">
+<meta property="og:title" content="Budget Tracker — Offline Expense Tracker & Lend Book">
+<meta property="og:description" content="Track spending, budgets, subscriptions and money you lend — privately, offline, no account, no ads.">
+<meta property="og:url" content="https://web.codifinityapps.workers.dev/budget-tracker/">
+<meta property="og:image" content="https://web.codifinityapps.workers.dev/budget-tracker/img/feature-graphic.png">
+<meta property="og:image:alt" content="Budget Tracker showing a budget summary and Lend Book">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Budget Tracker — Offline Expense Tracker & Lend Book">
+<meta name="twitter:description" content="Private, offline budget & expense tracker with a real Lend Book. No account, no ads.">
+<meta name="twitter:image" content="https://web.codifinityapps.workers.dev/budget-tracker/img/feature-graphic.png">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F2F5F8; --ink:#12202F; --muted:#51627A; --blue:#2A4BD7; --amber:#FFB020; --line:#D5DDE7; --white:#fff;
+  --display:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;
+  --body:'DM Sans','Segoe UI',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+header{padding:22px 0}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.brand{font-family:var(--display);font-weight:800;font-size:1.2rem;text-decoration:none;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
+.mark{flex:none}
+nav{display:flex;gap:26px}
+nav a{text-decoration:none;color:var(--muted);font-weight:500;font-size:.97rem}
+nav a:hover{color:var(--ink)}
+nav a[aria-current="page"]{color:var(--ink);text-decoration:underline;text-decoration-color:var(--amber);text-decoration-thickness:2px;text-underline-offset:6px}
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:.86rem;color:var(--muted);padding-top:18px}
+.crumbs a{text-decoration:none;font-weight:600}
+.crumbs a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.crumbs .sep{color:#9AA9BC}
+
+.hero{padding:34px 0 80px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(2.4rem,5.6vw,3.9rem);line-height:1.04;letter-spacing:-.03em}
+.hero p{margin-top:20px;max-width:30em;font-size:1.15rem;color:var(--muted)}
+.pill{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:.82rem;letter-spacing:.04em;text-transform:uppercase;color:var(--ink);background:var(--amber);padding:7px 14px;border-radius:999px;margin-bottom:20px}
+.btns{margin-top:30px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-block;padding:13px 24px;border-radius:999px;font-weight:700;text-decoration:none;font-size:.98rem}
+.btn.main{background:var(--ink);color:var(--white)}
+.btn.main:hover{background:var(--blue)}
+.btn.alt{border:2px solid var(--ink)}
+.btn.alt:hover{background:var(--ink);color:var(--white)}
+.note{margin-top:14px;font-size:.88rem;color:var(--muted)}
+
+.phone{width:100%;max-width:300px;margin:0 auto;border-radius:38px;border:11px solid var(--ink);background:var(--ink);box-shadow:0 24px 50px rgba(18,32,47,.22);overflow:hidden}
+.phone img{display:block;width:100%;height:auto}
+.phone-wrap{position:relative}
+.phone-wrap .badge{position:absolute;right:-6px;bottom:26px;background:var(--white);border:1px solid var(--line);border-radius:14px;padding:10px 14px;box-shadow:0 12px 26px rgba(18,32,47,.14);font-weight:700;font-size:.82rem;display:flex;align-items:center;gap:8px}
+.dot{width:9px;height:9px;border-radius:50%;background:#2FBF71}
+
+section{padding:74px 0;border-top:1px solid var(--line)}
+h2{font-family:var(--display);font-weight:700;font-size:clamp(1.8rem,4vw,2.5rem);letter-spacing:-.02em;line-height:1.15}
+.lead{margin-top:12px;color:var(--muted);max-width:36em}
+
+.gallery{margin-top:38px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.shot{background:var(--white);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.shot img{display:block;width:100%;height:auto}
+.shot figcaption{padding:12px 16px;font-size:.9rem;color:var(--muted)}
+
+.features{margin-top:38px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:24px}
+.card .ic{width:44px;height:44px;border-radius:12px;background:var(--paper);display:grid;place-items:center;font-size:1.3rem}
+.card h3{font-family:var(--display);font-size:1.15rem;font-weight:700;margin-top:14px;letter-spacing:-.01em}
+.card p{color:var(--muted);font-size:.97rem;margin-top:6px}
+
+.private{background:var(--ink);color:var(--white);border-top:none}
+.private .lead{color:#B8C4D4}
+.private ul{margin-top:22px;list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.private li{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:16px 18px;font-size:.95rem}
+.private li strong{color:var(--amber);display:block;margin-bottom:4px}
+
+.faq{margin-top:34px;max-width:820px}
+.faq details{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-top:12px}
+.faq summary{cursor:pointer;font-weight:700;font-family:var(--display);font-size:1.02rem;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";float:right;font-weight:700;color:var(--blue)}
+.faq details[open] summary::after{content:"–"}
+.faq p{margin-top:10px;color:var(--muted);font-size:.97rem}
+
+.cta{background:var(--ink);color:var(--white);border-top:none;text-align:center}
+.cta h2{color:var(--white)}
+.cta .lead{color:#B8C4D4;margin:14px auto 0}
+.cta .btn.main{background:var(--amber);color:var(--ink);margin-top:28px}
+.cta .btn.main:hover{background:var(--white)}
+.cta .note{color:#B8C4D4}
+
+footer{padding:32px 0;color:var(--muted);font-size:.92rem;border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px 24px}
+.footer-links{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}
+.footer-links a{color:var(--ink);font-weight:700;text-decoration:none}
+.footer-links a:hover{color:var(--blue)}
+
+@media(max-width:860px){
+  .hero .wrap{grid-template-columns:1fr;gap:30px}
+  .phone{max-width:260px}
+  .gallery,.features,.private ul{grid-template-columns:1fr}
+  .gallery{max-width:420px;margin-left:auto;margin-right:auto}
+  header .wrap{flex-wrap:wrap;row-gap:14px}
+  nav{gap:10px 12px;flex-wrap:wrap;width:100%}
+  nav a{font-size:.9rem}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "Budget Tracker",
+      "alternateName": "Budget Tracker: Expense & Lend",
+      "operatingSystem": "Android 8.0+",
+      "applicationCategory": "FinanceApplication",
+      "applicationSubCategory": "Personal finance / budget & expense tracker",
+      "description": "A private, offline budget and expense tracker with a real Lend Book, subscription tracking, per-month budgets, encrypted backup and Urdu/Hindi support. No account, no bank login, no ads.",
+      "url": "https://web.codifinityapps.workers.dev/budget-tracker/",
+      "image": "https://web.codifinityapps.workers.dev/budget-tracker/img/feature-graphic.png",
+      "downloadUrl": "https://play.google.com/store/apps/details?id=com.codifinity.budgettracker",
+      "installUrl": "https://play.google.com/store/apps/details?id=com.codifinity.budgettracker",
+      "softwareVersion": "1.2.1",
+      "fileSize": "5.3MB",
+      "inLanguage": ["en","ur","hi","es","de","ms"],
+      "offers": {"@type":"Offer","price":"0","priceCurrency":"USD","availability":"https://schema.org/PreOrder"},
+      "publisher": {"@type":"Organization","name":"Codifinity Apps","url":"https://web.codifinityapps.workers.dev/"},
+      "featureList": [
+        "Offline budget and expense tracking",
+        "Lend Book for money you lend and who owes you",
+        "Subscription tracker with renewal reminders",
+        "Per-month and special budgets",
+        "Encrypted local backup (AES-256-GCM)",
+        "Urdu, Hindi, Spanish, German, Malay and English",
+        "No account, no bank login, no ads"
+      ]
+    },
+    {
+      "@type": "Organization",
+      "name": "Codifinity Apps",
+      "url": "https://web.codifinityapps.workers.dev/",
+      "logo": "https://web.codifinityapps.workers.dev/files/assets/budget-tracker-icon.png",
+      "email": "codifinityapps@gmail.com",
+      "sameAs": ["https://github.com/mallik-amaan/Codifinity-Apps"]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type":"ListItem","position":1,"name":"Home","item":"https://web.codifinityapps.workers.dev/"},
+        {"@type":"ListItem","position":2,"name":"Budget Tracker","item":"https://web.codifinityapps.workers.dev/budget-tracker/"}
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type":"Question","name":"Is Budget Tracker free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Budget Tracker is free to use during launch, with no ads and no account required. Every feature is unlocked in the current release."}},
+        {"@type":"Question","name":"Does Budget Tracker need a bank login?","acceptedAnswer":{"@type":"Answer","text":"No. Budget Tracker never connects to your bank and asks for no login. You add expenses yourself, and everything is stored on your phone."}},
+        {"@type":"Question","name":"Does Budget Tracker work offline?","acceptedAnswer":{"@type":"Answer","text":"Yes. The app is offline-first. Your budgets, expenses, lend records and subscriptions are stored on your device and work without a connection."}},
+        {"@type":"Question","name":"Can Budget Tracker track money I lend to friends?","acceptedAnswer":{"@type":"Answer","text":"Yes. The built-in Lend Book records money you lend, shows pending and settled records per person, and can share a ledger. It tracks money you lend and what others owe you, not money you borrow."}},
+        {"@type":"Question","name":"Does it track subscriptions and bill reminders?","acceptedAnswer":{"@type":"Answer","text":"Yes. The Subscription Manager tracks services like Netflix, Spotify and the gym, shows the next charge date and monthly commitment, and sends renewal reminders."}},
+        {"@type":"Question","name":"Which languages does Budget Tracker support?","acceptedAnswer":{"@type":"Answer","text":"English, Urdu (with right-to-left support), Hindi, Spanish, German and Malay."}}
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="../index.html"><svg class="mark" viewBox="38 48 224 104" width="50" height="23" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M50 100 C50 50,100 50,150 100 C200 150,250 150,250 100 C250 50,200 50,150 100 C100 150,50 150,50 100Z" stroke="#12202F" stroke-width="16"/><path d="M165 85 L135 115" stroke="#FFB020" stroke-width="16"/></svg><span>Codifinity Apps</span></a>
+    <nav aria-label="Main">
+      <a href="../index.html#apps">Our apps</a>
+      <a href="../index.html#values">Our values</a>
+      <a href="../blog/index.html">Blog</a>
+      <a href="../privacy-policy/index.html">Privacy</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <nav class="crumbs wrap" aria-label="Breadcrumb">
+    <a href="../index.html">Home</a><span class="sep">/</span><span>Budget Tracker</span>
+  </nav>
+
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <span class="pill">Coming soon on Google Play</span>
+        <h1>Your money, finally clear.</h1>
+        <p>Track spending, budgets, subscriptions and money you lend — privately, on your phone. No account. No bank login. No ads.</p>
+        <div class="btns">
+          <a class="btn main" href="#features">See what it does</a>
+          <a class="btn alt" href="../blog/why-we-built-budget-tracker/index.html">Why we built it</a>
+        </div>
+        <p class="note">Free during launch · Works offline · 5.3 MB · Android 8.0+</p>
+      </div>
+      <div class="phone-wrap">
+        <div class="phone"><img src="img/screen-home.png" width="600" height="1200" alt="Budget Tracker home screen showing remaining budget and recent expenses" loading="eager"></div>
+        <div class="badge"><span class="dot"></span> Stays on your device</div>
+      </div>
+    </div>
+  </div>
+
+  <section id="screens">
+    <div class="wrap">
+      <h2>Made to make everyday money simpler</h2>
+      <p class="lead">One fast app for the money you spend, the money you save, and the money you lend.</p>
+      <div class="gallery">
+        <figure class="shot"><img src="img/hero.png" width="600" height="1066" alt="Adding an expense in Budget Tracker: name, amount, category, budget, date" loading="lazy"><figcaption>Add any expense in seconds.</figcaption></figure>
+        <figure class="shot"><img src="img/special-budgets.png" width="600" height="1066" alt="Special budgets and settings in Budget Tracker" loading="lazy"><figcaption>Special budgets &amp; settings.</figcaption></figure>
+        <figure class="shot"><img src="img/screen-analysis.png" width="600" height="1200" alt="Spending analysis chart in Budget Tracker" loading="lazy"><figcaption>See where your money goes.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="wrap">
+      <h2>Everything in one place</h2>
+      <p class="lead">Budgets, expenses, lending and subscriptions — the parts of everyday money that usually live in four different apps.</p>
+      <div class="features">
+        <div class="card"><div class="ic">🎯</div><h3>Budgets that fit real life</h3><p>Set a monthly budget, add special or goal budgets, and see exactly what is left to spend.</p></div>
+        <div class="card"><div class="ic">⚡</div><h3>Fast expense entry</h3><p>Log an expense in seconds with categories, notes, date, time and splits — plus your own custom categories.</p></div>
+        <div class="card"><div class="ic">🤝</div><h3>A real Lend Book</h3><p>Record money you lend, see who owes you, mark items settled, and share a person's ledger. No more guessing.</p></div>
+        <div class="card"><div class="ic">🔁</div><h3>Subscription tracker</h3><p>Track Netflix, Spotify, the gym and more. See the next charge, your monthly commitment, and renewal reminders.</p></div>
+        <div class="card"><div class="ic">📈</div><h3>Spending insights</h3><p>Category breakdowns, budget pace, a 6-month comparison and a PDF statement you can export.</p></div>
+        <div class="card"><div class="ic">🔒</div><h3>Private &amp; offline</h3><p>Your data stays on your phone. No account, no bank login, no ads — plus encrypted backups you control.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="private">
+    <div class="wrap">
+      <h2>Private by design</h2>
+      <p class="lead">Most budget apps want your bank login and upload your data. Budget Tracker is built the opposite way.</p>
+      <ul>
+        <li><strong>No account</strong>Open it and start. Nothing to sign up for.</li>
+        <li><strong>No bank login</strong>We never ask for bank access or card numbers.</li>
+        <li><strong>No ads</strong>No banner, no interstitial, no surprise.</li>
+        <li><strong>On your device</strong>Budgets, expenses and lend records stay on your phone.</li>
+        <li><strong>Encrypted backup</strong>AES-256-GCM backups you export and keep yourself.</li>
+        <li><strong>Your languages</strong>English, Urdu (RTL), Hindi, Spanish, German and Malay.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <h2>Questions, answered</h2>
+      <div class="faq">
+        <details open><summary>Is Budget Tracker free?</summary><p>Yes — free to use during launch, with no ads and no account. Every feature is unlocked in the current release.</p></details>
+        <details><summary>Does it need a bank login?</summary><p>No. Budget Tracker never connects to your bank and asks for no login. You add expenses yourself, and everything stays on your phone.</p></details>
+        <details><summary>Does it work offline?</summary><p>Yes. It is offline-first: budgets, expenses, lend records and subscriptions all work without a connection.</p></details>
+        <details><summary>Can it track money I lend to friends?</summary><p>Yes. The Lend Book records money you lend, shows pending and settled records per person, and can share a ledger. It tracks money you lend and what others owe you — not money you borrow.</p></details>
+        <details><summary>Does it track subscriptions?</summary><p>Yes. The Subscription Manager tracks services like Netflix, Spotify and the gym, shows the next charge date and monthly commitment, and reminds you before a renewal.</p></details>
+        <details><summary>Which languages are supported?</summary><p>English, Urdu (right-to-left), Hindi, Spanish, German and Malay.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta" id="get">
+    <div class="wrap">
+      <h2>Coming soon on Google Play</h2>
+      <p class="lead">Be among the first to try Budget Tracker. Join the beta and tell us what to fix before launch.</p>
+      <a class="btn main" href="mailto:codifinityapps@gmail.com?subject=Budget%20Tracker%20beta">Join the beta by email</a>
+      <p class="note">Or read the <a href="privacy-policy/index.html" style="color:var(--amber)">privacy policy</a>.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 Codifinity Apps</span>
+    <span class="footer-links">Daily utility apps for Android. <a href="../blog/index.html">Blog</a> <a href="../privacy-policy/index.html">Privacy</a> <a href="../index.html#contact">Contact</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

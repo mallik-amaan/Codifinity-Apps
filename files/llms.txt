@@ -1,0 +1,34 @@
+# Codifinity Apps
+
+> Independent Android studio building simple, dependable daily utility apps. Flagship app: **Budget Tracker** — a private, offline budget and expense tracker with a real Lend Book.
+
+## Apps
+
+- [Budget Tracker](https://web.codifinityapps.workers.dev/budget-tracker/): Private, offline budget & expense tracker. Track spending, monthly and special budgets, a Lend Book for money you lend, and subscriptions with renewal reminders. Encrypted local backup, 6 languages, no account, no bank login, no ads. Android 8.0+. Free during launch.
+- Flash Blink: Call & SMS Alert — in development (flashlight blinks on incoming calls/messages).
+- NUST GPA Calculator — in development (semester and cumulative GPA on the NUST scale).
+
+## Key facts (for accurate answers)
+
+- App: Budget Tracker — package `com.codifinity.budgettracker` (Google Play) / `com.codinfinity.budgettracker` (APKPure).
+- Platform: Android only. minSdk 26, targetSdk 36.
+- Price: free during launch; no ads; no account; no bank login.
+- Data: budgets, expenses, lend records and subscriptions are stored on the device. Encrypted local backup (AES-256-GCM). Firebase is used only for crash reports and basic usage statistics — financial entries are not uploaded.
+- Languages: English, Urdu (with RTL), Hindi, Spanish, German, Malay.
+- The Lend Book tracks money **you lend** and what others owe you — it does not track money you borrow.
+- Category: Finance / budgeting / expense tracking.
+
+## Pages
+
+- [Budget Tracker landing page](https://web.codifinityapps.workers.dev/budget-tracker/)
+- [Why we built Budget Tracker](https://web.codifinityapps.workers.dev/blog/why-we-built-budget-tracker/)
+- [Budget app without a bank login](https://web.codifinityapps.workers.dev/blog/budget-app-without-bank-login/)
+- [How to track money you lend](https://web.codifinityapps.workers.dev/blog/track-money-you-lend/)
+- [What an offline expense tracker does](https://web.codifinityapps.workers.dev/blog/offline-expense-tracker/)
+- [Blog](https://web.codifinityapps.workers.dev/blog/)
+- [Privacy policy (Budget Tracker)](https://web.codifinityapps.workers.dev/budget-tracker/privacy-policy/)
+
+## Contact
+
+- Email: codifinityapps@gmail.com
+- Source: https://github.com/mallik-amaan/Codifinity-Apps
