@@ -16,6 +16,16 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/site.css">
+<style>
+.notify-form{display:flex;flex-direction:column;gap:8px;margin:16px 0 6px;max-width:26rem}
+.notify-form label{font-size:.9rem;font-weight:700;color:#12202F}
+.notify-form input{font:inherit;color:#12202F;background:#F2F5F8;border:1px solid #C9D3DC;border-radius:8px;padding:12px 14px;width:100%}
+.notify-form input:focus{outline:2px solid #2A4BD7;outline-offset:1px;border-color:#2A4BD7}
+.notify-form .btn{align-self:flex-start}
+.notify-status{margin:8px 0 0;font-size:.95rem;line-height:1.45;min-height:1.45em}
+.notify-status.ok{color:#2A4BD7}
+.notify-status.err{color:#B42318}
+</style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
 {"@type":"Article","headline":"Pakistan passport photo size: 35 × 45 mm, and the 20 KB limit","description":"Pakistan passport photos are 35x45 mm on plain white, head 29-34 mm, and the DGIP portal caps the upload at 20 KB. Official rules, quoted.","datePublished":"2026-12-14","dateModified":"2026-12-14","author":{"@type":"Organization","name":"Codifinity Apps"},"publisher":{"@type":"Organization","name":"Codifinity Apps","logo":{"@type":"ImageObject","url":"https://web.codifinityapps.workers.dev/assets/budget-tracker-icon.png"}},"image":"https://web.codifinityapps.workers.dev/budget-tracker/img/feature-graphic.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://web.codifinityapps.workers.dev/passport-photo/pakistan/"}},
@@ -176,7 +186,64 @@
   <div class="page-cta">
     <h3>Get the 20 KB right the first time</h3>
     <p>Passport Photo for Android is in development. It will show the 29–34 mm head band while you shoot, crop to exactly 35 × 45 mm, and compress under 20 KB without turning your face into blocks — on the phone, no upload.</p>
-    <a class="btn alt" href="mailto:codifinityapps@gmail.com?subject=Notify%20me%20when%20Passport%20Photo%20launches">Email me when it launches &rarr;</a>
+    <form id="notify-form" class="notify-form" novalidate>
+      <label for="notify-email">Email address</label>
+      <input id="notify-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com" maxlength="254">
+      <button class="btn alt" type="submit">Email me when it launches</button>
+      <p class="notify-status ok" id="notify-ok" role="status" aria-live="polite"></p>
+      <p class="notify-status err" id="notify-err" role="alert"></p>
+    </form>
+    <noscript>
+      <p class="notify-status">JavaScript is off, so email us instead: <a href="mailto:codifinityapps@gmail.com?subject=Notify%20me%20when%20Passport%20Photo%20launches">codifinityapps@gmail.com</a></p>
+    </noscript>
+    <script>
+    (function () {
+      var form = document.getElementById('notify-form');
+      if (!form) return;
+      var input = document.getElementById('notify-email');
+      var btn = form.querySelector('button[type="submit"]');
+      var okBox = document.getElementById('notify-ok');
+      var errBox = document.getElementById('notify-err');
+      var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      var FALLBACK = 'Something went wrong. Please try again.';
+
+      function showOk(text) { errBox.textContent = ''; okBox.textContent = text; }
+      function showErr(text) { okBox.textContent = ''; errBox.textContent = text || FALLBACK; }
+
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        okBox.textContent = '';
+        errBox.textContent = '';
+
+        var email = input.value.trim();
+        if (!email || email.length > 254 || !EMAIL_RE.test(email)) {
+          showErr('Enter a valid email address');
+          input.focus();
+          return;
+        }
+
+        btn.disabled = true;
+        fetch('/api/notify', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ email: email, source: 'pk-passport' })
+        }).then(function (res) {
+          return res.json().catch(function () { return null; }).then(function (data) {
+            if (res.ok) {
+              showOk('You are on the list. We will email you once when Passport Photo launches.');
+              form.reset();
+            } else {
+              showErr(data && data.error ? data.error : FALLBACK);
+            }
+          });
+        }).catch(function () {
+          showErr(FALLBACK);
+        }).finally(function () {
+          btn.disabled = false;
+        });
+      });
+    })();
+    </script>
     <p>Android app in development. One email when it is live, nothing else.</p>
   </div>
   </div></article>

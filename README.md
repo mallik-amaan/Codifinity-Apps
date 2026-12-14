@@ -103,6 +103,20 @@ Before the first workflow run, add these two repository secrets in GitHub under 
 
 The API token needs permission to edit Cloudflare Workers for the account that owns the `web` Worker.
 
+## Email launch list (KV)
+
+The Pakistan passport photo page signs people up for one launch email via `POST /api/notify`, which stores addresses in a Cloudflare KV namespace bound as `NOTIFY`.
+
+One-time setup, from the repo root:
+
+```bash
+npx wrangler kv namespace create NOTIFY
+```
+
+Paste the returned id into `wrangler.jsonc` under a `kv_namespaces` block with binding `NOTIFY` (the commented-out example is already there), then commit and push.
+
+Until that binding exists, `POST /api/notify` returns `503` JSON (`{"ok":false,"error":"Email signup is not configured yet"}`) and the site still deploys and serves fine.
+
 ## Before publishing
 
 The Budget Tracker policy is the final text supplied for the app. The Flash Blink and NUST GPA policies are working drafts. Before publishing, check them against what each app actually does, especially if you add:
