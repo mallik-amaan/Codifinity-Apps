@@ -1,15 +1,24 @@
 {
-  // Existing Worker: https://web.codifinityapps.workers.dev/
-  "name": "web",
-  "main": "worker.js",
-  "compatibility_date": "2026-12-02",
-  "assets": {
-    "directory": "./files",
-    "binding": "ASSETS",
-    "run_worker_first": ["/sitemap.xml", "/sitemap.xml/"]
-  }
-  // Email launch list (POST /api/notify). Create it once with:
-  //   npx wrangler kv namespace create NOTIFY
-  // then uncomment and paste the returned id:
-  // "kv_namespaces": [{ "binding": "NOTIFY", "id": "<paste-namespace-id-here>" }]
+	// Existing Worker: https://web.codifinityapps.workers.dev/
+	"name": "web",
+	"main": "worker.js",
+	"compatibility_date": "2026-12-02",
+	"assets": {
+		"directory": "./files",
+		"binding": "ASSETS",
+		"run_worker_first": [
+			"/sitemap.xml",
+			"/sitemap.xml/"
+		]
+	},
+	"kv_namespaces": [
+		{
+			"binding": "NOTIFY",
+			"id": "6f48ac4d883643198b7524658ba2f11b"
+		}
+	]
+	// Email launch list (POST /api/notify). Create it once with:
+	//   npx wrangler kv namespace create NOTIFY
+	// then uncomment and paste the returned id:
+	// "kv_namespaces": [{ "binding": "NOTIFY", "id": "<paste-namespace-id-here>" }]
 }
