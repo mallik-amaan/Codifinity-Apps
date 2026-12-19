@@ -26,6 +26,8 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(1.8rem,4vw,2.5rem)
 .btn{display:inline-block;padding:13px 24px;border-radius:999px;font-weight:700;text-decoration:none;font-size:.98rem}
 .btn.alt{border:2px solid var(--ink)}
 .btn.alt:hover{background:var(--ink);color:var(--white)}
+.btn.main{background:var(--ink);color:var(--white)}
+.btn.main:hover{background:var(--blue)}
 .btns{margin-top:28px;display:flex;gap:14px;flex-wrap:wrap}
 
 .page-head{padding:44px 0 56px}
