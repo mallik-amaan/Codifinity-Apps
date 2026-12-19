@@ -51,6 +51,7 @@ nav a[aria-current="page"]{color:var(--ink);text-decoration:underline;text-decor
 h1{font-family:var(--display);font-weight:800;font-size:clamp(2.4rem,5.6vw,3.9rem);line-height:1.04;letter-spacing:-.03em}
 .hero p{margin-top:20px;max-width:30em;font-size:1.15rem;color:var(--muted)}
 .pill{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:.82rem;letter-spacing:.04em;text-transform:uppercase;color:var(--ink);background:var(--amber);padding:7px 14px;border-radius:999px;margin-bottom:20px}
+.hero .play-badge{margin-bottom:20px}
 .btns{margin-top:30px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
 .btn{display:inline-block;padding:13px 24px;border-radius:999px;font-weight:700;text-decoration:none;font-size:.98rem}
 .btn.main{background:var(--ink);color:var(--white)}
@@ -99,6 +100,7 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(1.8rem,4vw,2.5rem)
 .cta .lead{color:#B8C4D4;margin:14px auto 0}
 .cta .btn.main{background:var(--amber);color:var(--ink);margin-top:28px}
 .cta .btn.main:hover{background:var(--white)}
+.cta .play-badge{margin-top:28px}
 .cta .note{color:#B8C4D4}
 
 footer{padding:32px 0;color:var(--muted);font-size:.92rem;border-top:1px solid var(--line)}
@@ -106,6 +108,13 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-
 .footer-links{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}
 .footer-links a{color:var(--ink);font-weight:700;text-decoration:none}
 .footer-links a:hover{color:var(--blue)}
+
+.play-badge{display:inline-flex;align-items:center;gap:12px;background:#FFFFFF;color:#202124;border:1px solid #DADCE0;border-radius:14px;padding:9px 20px 9px 14px;text-decoration:none;box-shadow:0 2px 6px rgba(18,32,47,.18);line-height:1;font-family:'DM Sans',Arial,sans-serif;transition:box-shadow .15s ease}
+.play-badge:hover{box-shadow:0 4px 12px rgba(18,32,47,.28)}
+.play-badge svg{width:30px;height:32px;flex:none}
+.play-badge .pb-text{display:flex;flex-direction:column;gap:1px;text-align:left}
+.play-badge .pb-top{font-size:9.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#5F6368}
+.play-badge .pb-main{font-size:1.18rem;font-weight:700;letter-spacing:-.01em;color:#202124;line-height:1.05;white-space:nowrap}
 
 @media(max-width:860px){
   .hero .wrap{grid-template-columns:1fr;gap:30px}
@@ -202,11 +211,10 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-
   <div class="hero">
     <div class="wrap">
       <div>
-        <span class="pill">Available on Google Play</span>
+        <a class="play-badge" href="https://play.google.com/store/apps/details?id=com.codifinity.budgettracker" rel="noopener" aria-label="Get it on Google Play"><svg viewBox="30 336.7 120.9 129.2" aria-hidden="true" focusable="false"><path fill="#3BCCFF" d="M99.1,401.1l-64.3-64.3c-2.6,0.6-4.8,2.9-4.8,7.6c0,7.5,0,107.5,0,113.8c0,4.3,1.7,7.4,4.9,7.7L99.1,401.1z"/><path fill="#48FF48" d="M99.1,401.1l20.1-20.2c0,0-74.6-40.7-79.1-43.1c-1.7-1-3.6-1.3-5.3-1L99.1,401.1z"/><path fill="#FF3333" d="M99.1,401.1l-64.2,64.7c1.5,0.2,3.2-0.2,5.2-1.3c4.2-2.3,48.8-26.7,79.1-43.3L99.1,401.1z"/><path fill="#FFD400" d="M119.2,421.2c15.3-8.4,27-14.8,28-15.3c3.2-1.7,6.5-6.2,0-9.7c-2.1-1.1-13.4-7.3-28-15.3l-20.1,20.2L119.2,421.2z"/></svg><span class="pb-text"><span class="pb-top">Get it on</span><span class="pb-main">Google Play</span></span></a>
         <h1>Your money, finally clear.</h1>
         <p>Track spending, budgets, subscriptions and money you lend, privately and on your phone. No account. No bank login. No ads.</p>
         <div class="btns">
-          <a class="btn main" href="https://play.google.com/store/apps/details?id=com.codifinity.budgettracker" rel="noopener">Download on Google Play</a>
           <a class="btn alt" href="#features">See what it does</a>
           <a class="btn alt" href="/blog/why-we-built-budget-tracker/">Why we built it</a>
         </div>
@@ -279,7 +287,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-
     <div class="wrap">
       <h2>Available now on Google Play</h2>
       <p class="lead">Download Budget Tracker on Google Play and keep your spending, budgets and lend records private on your phone.</p>
-      <a class="btn main" href="https://play.google.com/store/apps/details?id=com.codifinity.budgettracker" rel="noopener">Get it on Google Play</a>
+      <a class="play-badge" href="https://play.google.com/store/apps/details?id=com.codifinity.budgettracker" rel="noopener" aria-label="Get it on Google Play"><svg viewBox="30 336.7 120.9 129.2" aria-hidden="true" focusable="false"><path fill="#3BCCFF" d="M99.1,401.1l-64.3-64.3c-2.6,0.6-4.8,2.9-4.8,7.6c0,7.5,0,107.5,0,113.8c0,4.3,1.7,7.4,4.9,7.7L99.1,401.1z"/><path fill="#48FF48" d="M99.1,401.1l20.1-20.2c0,0-74.6-40.7-79.1-43.1c-1.7-1-3.6-1.3-5.3-1L99.1,401.1z"/><path fill="#FF3333" d="M99.1,401.1l-64.2,64.7c1.5,0.2,3.2-0.2,5.2-1.3c4.2-2.3,48.8-26.7,79.1-43.3L99.1,401.1z"/><path fill="#FFD400" d="M119.2,421.2c15.3-8.4,27-14.8,28-15.3c3.2-1.7,6.5-6.2,0-9.7c-2.1-1.1-13.4-7.3-28-15.3l-20.1,20.2L119.2,421.2z"/></svg><span class="pb-text"><span class="pb-top">Get it on</span><span class="pb-main">Google Play</span></span></a>
       <p class="note">Or read the <a href="/budget-tracker/privacy-policy/" style="color:var(--amber)">privacy policy</a>.</p>
     </div>
   </section>
